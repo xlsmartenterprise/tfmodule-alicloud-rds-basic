@@ -34,6 +34,12 @@ variable "instance_storage" {
   description = "Instance storage size in GB"
 }
 
+variable "bursting_enabled" {
+  type        = bool
+  description = "Whether to enable IOPS bursting for general_essd storage type. Valid for ESSD Auto-Bursting."
+  default     = null
+}
+
 variable "instance_charge_type" {
   type        = string
   description = "Instance charge type: Postpaid or Prepaid"

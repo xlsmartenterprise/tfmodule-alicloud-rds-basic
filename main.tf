@@ -14,6 +14,7 @@ resource "alicloud_db_instance" "rds" {
   category                 = var.category
   db_instance_storage_type = var.storage_type
   instance_storage         = var.instance_storage
+  bursting_enabled         = var.bursting_enabled
   instance_charge_type     = var.instance_charge_type
   period                   = var.instance_charge_type == "Prepaid" ? var.period : null
   auto_renew               = var.instance_charge_type == "Prepaid" ? var.auto_renew : null

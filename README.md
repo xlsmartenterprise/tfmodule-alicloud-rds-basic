@@ -100,6 +100,7 @@ module "rds_prepaid" {
 | category | DB instance category: Basic, HighAvailability, or AlwaysOn (SQL Server only) | `string` | `"Basic"` | no |
 | storage_type | Storage type: cloud_essd or cloud_ssd | `string` | n/a | yes |
 | instance_storage | Instance storage size in GB | `number` | n/a | yes |
+| bursting_enabled | Whether to enable IOPS bursting for general_essd storage type. Valid for ESSD Auto-Bursting | `bool` | `null` | no |
 | instance_charge_type | Instance charge type: Postpaid or Prepaid | `string` | `"Postpaid"` | no |
 | period | Purchase duration for Prepaid instances (in months: 1-9, 12, 24, 36, 48, 60) | `number` | `null` | no |
 | auto_renew | Enable auto-renewal for Prepaid instances | `bool` | `false` | no |
@@ -121,6 +122,7 @@ module "rds_prepaid" {
 | connection_string | The internal connection string of the RDS instance |
 | port | The port of the RDS instance |
 | public_connection_string | The public connection string (null if public connection is disabled) |
+| this_rds_bursting_enabled | Whether IOPS bursting is enabled on the RDS instance |
 
 ## Requirements
 
